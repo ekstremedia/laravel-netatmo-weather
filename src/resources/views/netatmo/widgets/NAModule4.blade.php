@@ -17,7 +17,7 @@
                             <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
                             </svg>
-                            Updated @datetime($module->dashboard_data['time_utc'])
+                            Updated @datetime($module->dashboard_data['time_utc'] ?? null)
                         </p>
                     @else
                         <p class="text-sm text-violet-200/70 flex items-center mt-1">
@@ -58,7 +58,7 @@
                     <div class="flex items-start justify-between gap-2 mb-2">
                         <div class="flex-1 min-w-0">
                             <div class="text-rose-300/80 text-xs font-medium uppercase tracking-wide mb-1.5">Temperature</div>
-                            <div class="text-3xl md:text-4xl font-bold text-white leading-none">{{ $module->dashboard_data['Temperature'] }}<span class="text-lg md:text-xl text-rose-200/60">°C</span></div>
+                            <div class="text-3xl md:text-4xl font-bold text-white leading-none">{{ $module->dashboard_data['Temperature'] ?? '--' }}<span class="text-lg md:text-xl text-rose-200/60">°C</span></div>
                         </div>
                         <div class="bg-rose-500/20 p-2 rounded-xl flex-shrink-0">
                             <svg class="w-6 h-6 text-rose-300" fill="currentColor" viewBox="0 0 24 24">
@@ -80,14 +80,14 @@
                             <svg class="w-3 h-3 mr-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
                             </svg>
-                            {{ $module->dashboard_data['min_temp'] }}°C
+                            {{ $module->dashboard_data['min_temp'] ?? '--' }}°C
                         </span>
                         <span class="text-rose-200/50 text-[10px]">24h</span>
                         <span class="text-red-300 flex items-center whitespace-nowrap">
                             <svg class="w-3 h-3 mr-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
                             </svg>
-                            {{ $module->dashboard_data['max_temp'] }}°C
+                            {{ $module->dashboard_data['max_temp'] ?? '--' }}°C
                         </span>
                     </div>
                 </div>
@@ -98,7 +98,7 @@
                     <div class="flex items-start justify-between gap-2 mb-2">
                         <div class="flex-1 min-w-0">
                             <div class="text-violet-300/80 text-xs font-medium uppercase tracking-wide mb-1.5">Humidity</div>
-                            <div class="text-3xl md:text-4xl font-bold text-white leading-none">{{ $module->dashboard_data['Humidity'] }}<span class="text-lg md:text-xl text-violet-200/60">%</span></div>
+                            <div class="text-3xl md:text-4xl font-bold text-white leading-none">{{ $module->dashboard_data['Humidity'] ?? '--' }}<span class="text-lg md:text-xl text-violet-200/60">%</span></div>
                         </div>
                         <div class="bg-violet-500/20 p-2 rounded-xl flex-shrink-0">
                             <svg class="w-6 h-6 text-violet-300" fill="currentColor" viewBox="0 0 24 24">
@@ -117,10 +117,10 @@
 
                     <div class="mt-auto">
                         <div class="w-full bg-dark-surface/40 rounded-full h-2 overflow-hidden">
-                            <div class="bg-gradient-to-r from-violet-400 to-purple-400 h-2 rounded-full transition-all duration-500" style="width: {{ $module->dashboard_data['Humidity'] }}%"></div>
+                            <div class="bg-gradient-to-r from-violet-400 to-purple-400 h-2 rounded-full transition-all duration-500" style="width: {{ $module->dashboard_data['Humidity'] ?? 0 }}%"></div>
                         </div>
                         <p class="text-[10px] text-violet-200/60 mt-1.5">
-                            @if($module->dashboard_data['Humidity'] < 30)
+                            @if(! isset($module->dashboard_data['Humidity'])) @elseif($module->dashboard_data['Humidity'] < 30)
                                 Dry
                             @elseif($module->dashboard_data['Humidity'] < 60)
                                 Comfortable
@@ -137,7 +137,7 @@
                     <div class="flex items-start justify-between gap-2 mb-2">
                         <div class="flex-1 min-w-0">
                             <div class="text-fuchsia-300/80 text-xs font-medium uppercase tracking-wide mb-1.5">CO₂ Level</div>
-                            <div class="text-3xl md:text-4xl font-bold text-white leading-none">{{ $module->dashboard_data['CO2'] }}<span class="text-base md:text-lg text-fuchsia-200/60">ppm</span></div>
+                            <div class="text-3xl md:text-4xl font-bold text-white leading-none">{{ $module->dashboard_data['CO2'] ?? '--' }}<span class="text-base md:text-lg text-fuchsia-200/60">ppm</span></div>
                         </div>
                         <div class="bg-fuchsia-500/20 p-2 rounded-xl flex-shrink-0">
                             <svg class="w-6 h-6 text-fuchsia-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -157,11 +157,11 @@
                     <div class="mt-auto">
                         <p class="text-[10px] text-fuchsia-200/60 uppercase mb-0.5">Air Quality</p>
                         <p class="text-xs font-semibold
-                            @if($module->dashboard_data['CO2'] < 800) text-green-300
+                            @if(! isset($module->dashboard_data['CO2'])) @elseif($module->dashboard_data['CO2'] < 800) text-green-300
                             @elseif($module->dashboard_data['CO2'] < 1500) text-yellow-300
                             @else text-red-300
                             @endif">
-                            @if($module->dashboard_data['CO2'] < 800)
+                            @if(! isset($module->dashboard_data['CO2'])) @elseif($module->dashboard_data['CO2'] < 800)
                                 Excellent
                             @elseif($module->dashboard_data['CO2'] < 1500)
                                 Good

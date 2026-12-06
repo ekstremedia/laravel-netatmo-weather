@@ -52,7 +52,7 @@ class NetatmoWeatherServiceProvider extends ServiceProvider
                     echo \Illuminate\Support\Carbon::createFromTimestamp({$expression})
                         ->setTimezone(config('app.timezone'))
                         ->format('Y-m-d H:i');
-                } catch (\Exception \$e) {
+                } catch (\Throwable \$e) {
                     echo 'Invalid date';
                 }
             ?>";
@@ -64,7 +64,7 @@ class NetatmoWeatherServiceProvider extends ServiceProvider
                     echo \Illuminate\Support\Carbon::createFromTimestamp({$expression})
                         ->setTimezone(config('app.timezone'))
                         ->format('H:i');
-                } catch (\Exception \$e) {
+                } catch (\Throwable \$e) {
                     echo '--:--';
                 }
             ?>";

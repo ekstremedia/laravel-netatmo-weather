@@ -17,7 +17,7 @@
                             <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
                             </svg>
-                            Updated @datetime($module->dashboard_data['time_utc'])
+                            Updated @datetime($module->dashboard_data['time_utc'] ?? null)
                         </p>
                     @else
                         <p class="text-sm text-emerald-200/70 flex items-center mt-1">
@@ -125,11 +125,11 @@
                     <div class="flex items-center justify-between">
                         <div>
                             <div class="text-xs text-purple-300/80 mb-0.5">Peak Wind Today</div>
-                            <div class="text-xl font-bold text-white leading-none">{{ round($module->dashboard_data['max_wind_str'] / 3.6, 1) ?? 'N/A' }} m/s</div>
+                            <div class="text-xl font-bold text-white leading-none">{{ $maxWindSpeed ?? 'N/A' }} m/s</div>
                         </div>
                         <div class="text-right">
                             <div class="text-xs text-purple-300/80 mb-0.5">Recorded At</div>
-                            <div class="text-xs font-semibold text-purple-200">@time($module->dashboard_data['date_max_wind_str'])</div>
+                            <div class="text-xs font-semibold text-purple-200">@time($module->dashboard_data['date_max_wind_str'] ?? null)</div>
                         </div>
                     </div>
                 </div>

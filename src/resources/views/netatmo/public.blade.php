@@ -21,7 +21,7 @@
                 @if($weatherStation->modules->first()?->dashboard_data)
                     <p class="text-xs text-purple-400/60 mt-1">
                         <i class="fa-solid fa-clock mr-1"></i>
-                        Last updated: @datetime($weatherStation->modules->first()->dashboard_data['time_utc'])
+                        Last updated: @datetime($weatherStation->modules->first()->dashboard_data['time_utc'] ?? null)
                     </p>
                 @endif
             </div>
