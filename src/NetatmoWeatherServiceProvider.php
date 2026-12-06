@@ -49,9 +49,13 @@ class NetatmoWeatherServiceProvider extends ServiceProvider
         Blade::directive('datetime', static function ($expression) {
             return "<?php
                 try {
-                    echo \Illuminate\Support\Carbon::createFromTimestamp({$expression})
-                        ->setTimezone(config('app.timezone'))
-                        ->format('Y-m-d H:i');
+                    \$__netatmoTs = {$expression};
+                    // Carbon 2 reads null as timestamp 0 (1970) instead of throwing.
+                    echo \$__netatmoTs === null || \$__netatmoTs === ''
+                        ? '--'
+                        : \Illuminate\Support\Carbon::createFromTimestamp(\$__netatmoTs)
+                            ->setTimezone(config('app.timezone'))
+                            ->format('Y-m-d H:i');
                 } catch (\Throwable \$e) {
                     echo 'Invalid date';
                 }
@@ -61,9 +65,13 @@ class NetatmoWeatherServiceProvider extends ServiceProvider
         Blade::directive('time', static function ($expression) {
             return "<?php
                 try {
-                    echo \Illuminate\Support\Carbon::createFromTimestamp({$expression})
-                        ->setTimezone(config('app.timezone'))
-                        ->format('H:i');
+                    \$__netatmoTs = {$expression};
+                    // Carbon 2 reads null as timestamp 0 (1970) instead of throwing.
+                    echo \$__netatmoTs === null || \$__netatmoTs === ''
+                        ? '--:--'
+                        : \Illuminate\Support\Carbon::createFromTimestamp(\$__netatmoTs)
+                            ->setTimezone(config('app.timezone'))
+                            ->format('H:i');
                 } catch (\Throwable \$e) {
                     echo '--:--';
                 }
