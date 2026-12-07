@@ -27,7 +27,7 @@ A Laravel package for integrating Netatmo Weather Station API with your Laravel 
 ## Requirements
 
 - PHP 8.2 or higher
-- Laravel 11.0 or 12.0
+- Laravel 12.0 or 13.0
 - A Netatmo Weather Station
 - Netatmo API credentials (Client ID and Client Secret)
 
@@ -464,7 +464,7 @@ it('can create a netatmo station', function () {
 
 The package uses GitHub Actions for continuous integration:
 - Tests against PHP 8.2 & 8.3
-- Tests against Laravel 11.x & 12.x
+- Tests against Laravel 12.x & 13.x (13.x on PHP 8.3)
 - Uses Pest for elegant test execution
 - Code style checks with Laravel Pint
 - Runs on every push and pull request
