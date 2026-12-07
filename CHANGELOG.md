@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] - 2026-12-07
+
+### Removed
+- **Laravel 11 support.** The `illuminate/*` constraints are now `^12.0|^13.0`
+  (was `^11.0|^12.0|^13.0`). The security advisories published 2026-12-03/04
+  (e.g. PKSA-7567-ypy7-f3yn, PKSA-sr9t-nhyt-2gqs, PKSA-c3qv-pyjx-rn63) cover
+  every 11.x release with no 11.x fix, so Composer refuses to install it.
+  Apps still on Laravel 11 should stay on 1.4.x or upgrade to 12.74+ / 13.44.1+.
+
+### Changed
+- CI now tests Laravel 12 (PHP 8.2 and 8.3) and Laravel 13 (PHP 8.3); Laravel 13
+  was claimed before but never tested. The matrix no longer fails fast, so one
+  broken entry no longer cancels the others.
+- Dev dependencies: `orchestra/testbench` is `^10.0|^11.0`, and Pest 4
+  (`pestphp/pest ^4.0`, `pestphp/pest-plugin-laravel ^4.1`) is allowed alongside
+  Pest 3, since the Pest 3 Laravel plugin cannot install with Laravel 13.
+
 ## [1.4.1] - 2026-12-07
 
 ### Fixed
